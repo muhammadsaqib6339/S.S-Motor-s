@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S.S Motor’s – Buy &amp; Sell Used Cars</title>
+<meta name="claude:search" content="Website for S.S Motor’s, a car showroom that buys and sells used cars. Visitors browse sample listings with filters, request to sell their own car, and contact the showroom on WhatsApp. Styled around a Pakistani number plate. Similar to a car dealer or PakWheels-style showroom page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f2;--card:#fff;--ink:#17201d;--mute:#5b6762;--green:#0f4a3a;--brass:#b8892b;--line:#dde1dc;--ong:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101513;--card:#182019;--ink:#eef2ef;--mute:#9aa8a1;--green:#2f8f74;--brass:#d9a944;--line:#27322c}}
+:root[data-theme="dark"]{--bg:#101513;--card:#182019;--ink:#eef2ef;--mute:#9aa8a1;--green:#2f8f74;--brass:#d9a944;--line:#27322c}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .ss{background:linear-gradient(145deg,#1b7a60,#0a3328);color:#f3d58a;font:800 27px/1 'Bricolage Grotesque',sans-serif;padding:10px 13px;border-radius:12px;border:2px solid var(--brass);letter-spacing:.03em;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),0 4px 0 rgba(0,0,0,.18);text-shadow:0 1px 0 rgba(0,0,0,.45);transform:skewX(-6deg)}
+.logo .wm{display:grid;gap:5px}
+.logo small{font:500 11px/1 'DM Sans',sans-serif;letter-spacing:.16em;color:var(--brass);border-top:2px solid var(--brass);padding-top:5px}
+.logo .mo{font:800 31px/1 'Bricolage Grotesque',sans-serif;font-style:italic;letter-spacing:-.02em;background:linear-gradient(90deg,var(--ink) 40%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav div{display:flex;gap:18px;font-weight:500}
+nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--green);color:var(--ong);padding:12px 22px;border-radius:8px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.hero{padding:40px 0 64px;display:grid;gap:32px;align-items:center}
+@media(min-width:800px){.hero{grid-template-columns:1.1fr 1fr}}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:800;margin-bottom:16px}
+.hero p{color:var(--mute);max-width:46ch;margin:0 0 24px}
+.plate{background:#fff;color:#0c5a3c;border:5px solid #0c5a3c;border-radius:14px;padding:18px 20px 22px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.12);transform:rotate(-2deg)}
+.plate small{display:block;font-weight:700;letter-spacing:.04em;font-size:13px}
+.plate strong{display:block;font:800 clamp(30px,6vw,46px)/1 'Bricolage Grotesque',sans-serif;margin:6px 0}
+section{padding:52px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(26px,4vw,38px);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 24px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:8px 16px;border-radius:99px;cursor:pointer;font:500 15px inherit;font-family:inherit}
+.filters button[aria-pressed="true"]{background:var(--green);color:var(--ong);border-color:var(--green)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.car{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.car .pic{height:170px;overflow:hidden;display:grid;place-items:center}
+.car .pic svg{width:150px;fill:#fff;opacity:.92}
+.car .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.car h3{font-size:19px}
+.car .meta{color:var(--mute);font-size:14px}
+.car .price{font:800 20px 'Bricolage Grotesque',sans-serif;color:var(--green);margin-top:auto}
+.car a{font-weight:700;font-size:14px;color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+.del{background:none;border:0;color:#b3261e;font:700 14px inherit;font-family:inherit;cursor:pointer;text-align:left;padding:0}
+form{display:grid;gap:14px;max-width:560px}
+@media(min-width:560px){.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+label{display:grid;gap:4px;font-weight:500;font-size:14px}
+input,select,textarea{font:16px inherit;font-family:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+.why{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.why h3{font-size:19px;margin-bottom:6px}.why p{margin:0;color:var(--mute)}
+footer{background:var(--green);color:var(--ong);padding:40px 0;margin-top:20px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer p{margin:4px 0;opacity:.9}
+</style>
+</head>
+<body>
+<header class="wrap">
+<nav><a class="logo" href="#top" aria-label="S.S Motor’s home"><span class="ss">S.S</span><span class="wm"><span class="mo">Motor’s</span><small>Buy &amp; Sell Cars</small></span></a><div><a href="#cars">Cars</a><a href="#contact">Contact</a></div></nav>
+</header>
+
+<main class="wrap">
+<section id="admin" hidden>
+<h2>Owner panel</h2>
+<p class="sub">Only you can see this. Add or remove cars, then press Publish. Visitors cannot add or change anything.</p>
+<form id="addForm">
+<div class="two"><label>Car name<input name="n" required placeholder="Toyota Corolla GLi"></label><label>Model year<input name="y" type="number" min="1990" max="2027" required></label></div>
+<div class="two"><label>Mileage<input name="k" required placeholder="62,000 km"></label><label>Price (PKR)<input name="p" type="number" min="0" required></label></div>
+<div class="two"><label>Body type<select name="t"><option>Sedan</option><option>Hatchback</option><option>SUV</option></select></label><label>Fuel<select name="f"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>CNG</option></select></label></div>
+<label>Photo<input name="img" type="file" accept="image/*"></label>
+<label>Details (optional)<textarea name="d" rows="2" placeholder="Single owner, original paint, all documents clear"></textarea></label>
+<label>Card color<input name="c" type="color" value="#0f4a3a"></label>
+<button class="btn" type="submit">Add car</button>
+</form>
+<button class="btn alt" id="pub" disabled style="margin-top:14px">No changes yet</button>
+</section>
+<div class="hero">
+<div>
+<h1>Buy or sell your car with confidence.</h1>
+<p>Every car at S.S Motor’s is inspected and comes with clear papers. Visit the showroom, see the car and take a test drive.</p>
+<a class="btn" href="#cars">Browse cars</a>
+</div>
+<div class="plate" aria-label="S.S Motor’s number plate"><small>PUNJAB</small><strong>S.S MOTOR’S</strong><small>LAHORE</small></div>
+</div>
+
+<section id="cars">
+<h2>Available cars</h2>
+<p class="sub">Sample listings. Replace them with your real cars.</p>
+<div class="filters" role="group" aria-label="Filter by body type">
+<button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="Sedan">Sedan</button><button aria-pressed="false" data-f="Hatchback">Hatchback</button><button aria-pressed="false" data-f="SUV">SUV</button>
+</div>
+<div class="grid" id="grid"></div>
+<p class="note">Prices are indicative. Final price is confirmed at the showroom.</p>
+</section>
+
+<section>
+<h2>Why S.S Motor’s</h2>
+<div class="why" style="margin-top:20px">
+<div><h3>Inspected cars</h3><p>Every car is checked before it is sold.</p></div>
+<div><h3>Clear papers</h3><p>Full help with transfer and documents.</p></div>
+<div><h3>Fair price</h3><p>A fair rate for both buyers and sellers.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact the showroom</h2>
+<p class="sub">Timings: Monday–Saturday, 10am–8pm</p>
+<a class="btn" id="wa" href="#">WhatsApp us</a>
+</section>
+</main>
+
+<footer><div class="wrap"><div><b>S.S Motor’s</b><p>Car buy &amp; sell showroom</p></div><div><p>Address: write your showroom address here</p><p>Phone: 0329-9437308</p></div></div></footer>
+
+<script type="application/json" id="cars-data"></script>
+<script>
+var NUM="923299437308"; // put your WhatsApp number here (start with 92, no leading 0)
+var cars=[
+{n:"Toyota Corolla GLi",y:2018,k:"62,000 km",t:"Sedan",f:"Petrol",p:"PKR 4,650,000",c:"#0f4a3a"},
+{n:"Suzuki Cultus VXL",y:2020,k:"38,000 km",t:"Hatchback",f:"Petrol",p:"PKR 2,950,000",c:"#7a5a1e"},
+{n:"Honda City Aspire",y:2019,k:"54,000 km",t:"Sedan",f:"Petrol",p:"PKR 3,900,000",c:"#3a4b5c"},
+{n:"Kia Sportage Alpha",y:2021,k:"41,000 km",t:"SUV",f:"Petrol",p:"PKR 8,200,000",c:"#5b2f3a"},
+{n:"Suzuki Alto VXR",y:2022,k:"21,000 km",t:"Hatchback",f:"Petrol",p:"PKR 2,450,000",c:"#35574c"},
+{n:"Toyota Fortuner",y:2017,k:"90,000 km",t:"SUV",f:"Diesel",p:"PKR 10,500,000",c:"#2c3138"}
+];
+var car='<svg viewBox="0 0 100 40" aria-hidden="true"><path d="M6 28v-6l10-2 9-10h38l12 10 15 3v5h-6a8 8 0 0 0-16 0H34a8 8 0 0 0-16 0zM30 12l-6 8h22v-8zm20 0v8h22l-8-8z"/></svg>';
+function wa(t){return "https://wa.me/"+NUM+"?text="+encodeURIComponent(t)}
+var g=document.getElementById("grid"),own=false;
+(function(){var d=document.getElementById("cars-data");if(d&&d.textContent.trim()){try{cars=JSON.parse(d.textContent)}catch(e){}}})();
+cars.forEach(function(c,i){if(!c.id)c.id="s"+i});
+function msg(x){return "Hello, I am interested in this car from S.S Motor’s:\n"+x.n+" ("+x.y+")\nMileage: "+x.k+"\nFuel: "+x.f+"\nBody type: "+x.t+"\nPrice: "+x.p+(x.d?"\nDetails: "+x.d:"")+"\nSee photos and full ad: "+location.href.split("#")[0]+"#car-"+x.id+"\nPlease send me more pictures."}
+setTimeout(function(){var e=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView()},400);
+function draw(f){g.innerHTML=cars.filter(function(x){return f=="all"||x.t==f}).map(function(x){
+return '<article class="car" id="car-'+x.id+'"><div class="pic" style="background:'+x.c+'">'+(x.img?'<img src="'+x.img+'" alt="'+x.n+'" style="width:100%;height:100%;object-fit:cover">':car)+'</div><div class="in"><h3>'+x.n+'</h3><div class="meta">'+x.y+' · '+x.k+' · '+x.f+' · '+x.t+'</div>'+(x.d?'<div class="meta">'+x.d+'</div>':'')+'<div class="price">'+x.p+'</div><a href="'+wa(msg(x))+'">Ask about this car</a>'+(own?'<button class="del" data-i="'+cars.indexOf(x)+'">Remove this car</button>':'')+'</div></article>'}).join("")}
+draw("all");
+document.querySelectorAll(".filters button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".filters button").forEach(function(o){o.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");draw(b.dataset.f)}});
+document.getElementById("wa").href=wa("Hello, I would like to get in touch with S.S Motor’s.");
+var sf=document.getElementById("sellForm");if(sf)sf.onsubmit=function(e){e.preventDefault();var d=new FormData(e.target);
+var m="Hello, I would like to sell my car.\nName: "+d.get("n")+"\nPhone: "+d.get("p")+"\nCar: "+d.get("c")+" ("+d.get("y")+")\nMileage: "+(d.get("m")||"-")+" km\nExpected price: PKR "+(d.get("e")||"-");
+window.open(wa(m),"_blank")};
+function cf(){return document.querySelector('.filters [aria-pressed="true"]').dataset.f}
+function clean(s){return String(s).replace(/[<>&"']/g,"")}
+(async function(){
+try{
+var u=await claude.use("user");if(!u||!(await u.isOwner()))return;
+var a=await claude.use("artifact");if(!a)return;
+own=true;draw(cf());
+document.getElementById("admin").hidden=false;
+var pb=document.getElementById("pub");
+function mark(){pb.disabled=false;pb.textContent="Publish changes"}
+g.onclick=function(e){var t=e.target;if(!t.classList||!t.classList.contains("del"))return;cars.splice(+t.dataset.i,1);mark();draw(cf())};
+var as=await claude.use("assets");
+document.getElementById("addForm").onsubmit=async function(e){e.preventDefault();var d=new FormData(e.target);var img="",fl=d.get("img");
+if(fl&&fl.size&&as){try{var up=await as.upload(fl);img="/_blob/"+up.id}catch(er){pb.disabled=false;pb.textContent="Photo upload failed, car added without photo"}}
+cars.unshift({n:clean(d.get("n")),y:+d.get("y"),k:clean(d.get("k")),t:d.get("t"),f:d.get("f"),p:"PKR "+Number(d.get("p")).toLocaleString("en-US"),c:d.get("c"),id:"c"+Date.now().toString(36),img:img,d:clean(d.get("d"))});
+e.target.reset();mark();draw(cf())};
+pb.onclick=async function(){pb.disabled=true;pb.textContent="Publishing...";
+var root=document.documentElement.cloneNode(true);
+root.querySelector("#grid").innerHTML="";
+root.querySelector("#admin").hidden=true;
+root.querySelectorAll(".filters button").forEach(function(b,i){b.setAttribute("aria-pressed",i==0?"true":"false")});
+root.querySelector("#cars-data").textContent=JSON.stringify(cars).replace(/</g,"\\u003c");
+try{await a.publish("<!DOCTYPE html>\n"+root.outerHTML)}catch(err){pb.disabled=false;pb.textContent="Failed. Try again"}};
+}catch(e){}
+})();
+</script>
+</body>
+</html>
