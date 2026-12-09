@@ -3,73 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>S.S Motor’s – Buy &amp; Sell Used Cars</title>
+  <meta name="theme-color" content="#12372a">
+  <title>S.S Motor's — Buy & Sell Used Cars</title>
   <style>
-    :root{--bg:#f4f5f2;--card:#fff;--ink:#17201d;--mute:#607069;--green:#0f4a3a;--brass:#b8892b;--line:#dde1dc}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}.wrap{max-width:1080px;margin:auto;padding:0 20px}
-    nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px}nav a,nav button{text-decoration:none;border:0;background:none;color:var(--ink);font-weight:700;cursor:pointer}.logo{font-size:22px}.logo span{color:var(--brass)}
-    .links{display:flex;align-items:center;gap:18px}.admin-link{padding:8px 13px;border-radius:8px;background:var(--green)!important;color:#fff!important}
-    .hero{display:grid;gap:28px;padding:55px 0}.hero h1{font-size:clamp(38px,7vw,64px);line-height:.95;margin:0}.hero p{color:var(--mute);max-width:540px}.btn{display:inline-block;border:0;border-radius:8px;padding:12px 18px;background:var(--green);color:#fff;text-decoration:none;font-weight:750;cursor:pointer}.btn.secondary{background:#e7ece8;color:var(--ink)}
-    section{padding:48px 0;border-top:1px solid var(--line)}h2{font-size:34px;margin:0 0 8px}.sub{color:var(--mute);margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}.car{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.pic{height:175px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:38px}.pic img{width:100%;height:100%;object-fit:cover}.in{padding:15px}.in h3{margin:0 0 5px}.meta{color:var(--mute);font-size:14px}.price{font-weight:800;margin:12px 0}.in a{color:var(--green);font-weight:800}
-    #admin{display:none}.modal-open #admin{display:block}.admin-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:transparent;font-size:26px;cursor:pointer}.notice{padding:12px 14px;border:1px solid #dfc58a;background:#fff8df;border-radius:8px;color:#67531d}.login{max-width:360px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.form-grid label{display:grid;gap:5px;font-size:14px;font-weight:700}.form-grid input,.form-grid select,.form-grid textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font:16px inherit;background:#fff}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.danger{background:#b3261e!important}.admin-row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:12px 0}.admin-row strong{display:block}.admin-row button{margin-left:6px}
-    footer{margin-top:30px;padding:35px 0;background:var(--green);color:#fff}@media(max-width:620px){nav{align-items:flex-start}.links{gap:8px}.hero{padding:35px 0}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
+    :root{--ink:#122019;--muted:#68756f;--green:#12372a;--lime:#b9cf73;--cream:#f5f3ed;--card:#fff;--line:#e4e7e2}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif}a{text-decoration:none;color:inherit}button,input,select,textarea{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(245,243,237,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(18,55,42,.08)}nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}.brand-mark{width:42px;height:42px;border-radius:12px;background:var(--green);color:var(--lime);display:grid;place-items:center}.nav-links{display:flex;align-items:center;gap:28px}.nav-links a{font-size:14px;font-weight:750}.nav-links .admin-btn{background:var(--green);color:#fff;padding:10px 16px;border:0;border-radius:10px;cursor:pointer}
+    .hero{min-height:530px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:38px;padding:58px 0}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.12em}.eyebrow:before{content:"";width:34px;height:2px;background:var(--lime)}h1{font-size:clamp(48px,7vw,82px);line-height:.96;letter-spacing:-.055em;margin:18px 0 22px}h1 em{color:var(--green);font-style:normal}.hero p{max-width:560px;color:var(--muted);font-size:18px}.hero-actions{display:flex;gap:12px;margin-top:28px}.btn{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:12px;padding:14px 20px;background:var(--green);color:#fff;font-weight:800;cursor:pointer}.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .hero-card{position:relative;height:420px;border-radius:28px;overflow:hidden;background:#dce3da}.hero-card img{width:100%;height:100%;object-fit:cover}.hero-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(9,32,23,.75))}.hero-badge{position:absolute;z-index:2;left:24px;bottom:22px;color:#fff}.hero-badge strong{display:block;font-size:22px}.hero-badge span{color:#dce5df;font-size:13px}
+    section{padding:72px 0}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:28px}.section-head h2{font-size:clamp(34px,5vw,52px);line-height:1;margin:8px 0 0}.section-head p{color:var(--muted);margin:0}.filters{display:flex;gap:8px;margin-bottom:22px}.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:750}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.car{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.25s ease}.car:hover{transform:translateY(-5px);box-shadow:0 18px 45px rgba(18,55,42,.11)}.pic{height:215px;position:relative;background:#dfe5df;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}.tag{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800}.in{padding:18px}.in h3{margin:0 0 5px;font-size:20px}.meta{color:var(--muted);font-size:13px}.details{height:42px;margin:10px 0 16px;color:#526159;font-size:14px}.bottom{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding-top:14px}.price{font-size:18px;font-weight:900}.price small{display:block;color:var(--muted);font-size:11px;font-weight:600}.whatsapp{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#dff1e6;color:#137a43;font-weight:900}
+    .trust{background:var(--green);color:#fff}.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.trust-card{border-left:1px solid rgba(255,255,255,.18);padding:8px 28px}.trust-card:first-child{border:0;padding-left:0}.trust-card strong{display:block;font-size:26px}.trust-card span{color:#bac9c1;font-size:14px}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:30px}.contact-box{border-radius:22px;background:var(--green);color:#fff;padding:38px}.contact-box p{color:#c8d4ce}.contact-box .btn{background:var(--lime);color:var(--green)}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}.footer-inner{display:flex;justify-content:space-between;align-items:center}
+    #admin{display:none}.modal-open #admin{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;margin:24px auto}.admin-head{display:flex;justify-content:space-between}.close{border:0;background:none;font-size:28px;cursor:pointer}.notice{background:#fff7d6;border:1px solid #e8d897;color:#675815;padding:12px;border-radius:10px;margin:12px 0}.login{max-width:360px}.login input,.form-grid input,.form-grid select,.form-grid textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid label{display:grid;gap:5px;font-size:13px;font-weight:800}.full{grid-column:1/-1}.actions{display:flex;gap:8px}.admin-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.admin-row button{margin-left:6px}.danger{background:#a92d28!important}.secondary{background:#edf0ed!important;color:var(--ink)!important}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:36px}.hero-card{height:340px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trust-grid,.contact{grid-template-columns:1fr}.trust-card{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding:20px 0}.trust-card:first-child{padding-top:0;border-top:0}}
+    @media(max-width:620px){.wrap{width:min(100% - 28px,1120px)}nav{height:68px}.nav-links a:not(.mobile-contact){display:none}.nav-links{gap:8px}.hero{gap:22px}.hero-card{height:300px}.hero-actions{flex-wrap:wrap}.section-head{align-items:start}.section-head p{display:none}.grid{grid-template-columns:1fr}.pic{height:230px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.footer-inner{display:grid;gap:8px}section{padding:52px 0}}
   </style>
 </head>
 <body>
-<header class="wrap"><nav><a class="logo" href="#"><b>S.S <span>Motor’s</span></b></a><div class="links"><a href="#cars">Cars</a><a href="#contact">Contact</a><button class="admin-link" id="openAdmin">Admin</button></div></nav></header>
-<main class="wrap">
-  <section id="admin">
-    <div class="admin-head"><h2>Admin Panel</h2><button class="close" id="closeAdmin" aria-label="Close">×</button></div>
-    <div class="notice" style="margin:12px 0">Static demo: is panel ki changes sirf isi browser/device mein save hoti hain. GitHub Pages par real password security ya shared database available nahi.</div>
-    <div id="login" class="login">
-      <label>Admin PIN<br><input id="pin" type="password" placeholder="PIN"></label>
-      <button class="btn" id="unlock" style="margin-top:10px">Unlock</button>
+  <header><nav class="wrap"><a class="brand" href="#"><span class="brand-mark">S.S</span><span>Motor's</span></a><div class="nav-links"><a class="mobile-contact" href="#cars">Cars</a><a href="#contact">Contact</a><button class="admin-btn" id="openAdmin">Admin</button></div></nav></header>
+  <main>
+    <section id="admin" class="wrap">
+      <div class="admin-head"><h2>Admin panel</h2><button class="close" id="closeAdmin" aria-label="Close">×</button></div>
+      <div class="notice">Demo panel: changes are saved in this browser only. GitHub Pages cannot provide secure shared login or database access.</div>
+      <div class="login"><label>Admin PIN<br><input id="pin" type="password" placeholder="Enter PIN"></label><button class="btn" id="unlock" style="margin-top:10px">Unlock</button></div>
+      <div id="panel" hidden>
+        <form id="carForm" class="form-grid">
+          <input type="hidden" name="id">
+          <label>Car name<input name="n" required placeholder="Toyota Corolla GLi"></label><label>Model year<input name="y" type="number" min="1990" max="2027" required></label>
+          <label>Mileage<input name="k" required placeholder="62,000 km"></label><label>Price (PKR)<input name="p" required placeholder="4650000"></label>
+          <label>Body type<select name="t"><option>Sedan</option><option>Hatchback</option><option>SUV</option></select></label><label>Fuel<select name="f"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>CNG</option></select></label>
+          <label class="full">Photo URL<input name="img" placeholder="https://example.com/car.jpg"></label><label class="full">Details<textarea name="d" rows="2" placeholder="Single owner, clear papers"></textarea></label>
+          <label>Card color<input name="c" type="color" value="#12372a"></label><div class="full actions"><button class="btn" type="submit">Save listing</button><button class="btn secondary" id="resetForm" type="button">Clear</button><button class="btn secondary" id="exportJson" type="button">Export JSON</button></div>
+        </form><h3>Listings</h3><div id="adminList"></div>
+      </div>
+    </section>
+    <div class="wrap hero">
+      <div><span class="eyebrow">Lahore showroom</span><h1>Find the right <em>car.</em></h1><p>Buy with confidence. Browse inspected used cars and connect directly with S.S Motor's for a viewing or test drive.</p><div class="hero-actions"><a class="btn" href="#cars">Explore cars</a><a class="btn light" href="#contact">Contact showroom</a></div></div>
+      <div class="hero-card" id="heroCard"><img src="" alt="Featured car"><div class="hero-badge"><strong id="heroName">S.S Motor's</strong><span>Selected showroom cars</span></div></div>
     </div>
-    <div id="panel" hidden>
-      <form id="carForm" class="form-grid">
-        <input type="hidden" name="id">
-        <label>Car name<input name="n" required placeholder="Toyota Corolla GLi"></label>
-        <label>Model year<input name="y" type="number" min="1990" max="2027" required></label>
-        <label>Mileage<input name="k" required placeholder="62,000 km"></label>
-        <label>Price (PKR)<input name="p" required placeholder="4650000"></label>
-        <label>Body type<select name="t"><option>Sedan</option><option>Hatchback</option><option>SUV</option></select></label>
-        <label>Fuel<select name="f"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>CNG</option></select></label>
-        <label class="full">Photo URL<input name="img" placeholder="https://.../car.jpg"></label>
-        <label class="full">Details<textarea name="d" rows="2" placeholder="Single owner, clear papers"></textarea></label>
-        <label>Card color<input name="c" type="color" value="#0f4a3a"></label>
-        <div class="full actions"><button class="btn" type="submit">Save car</button><button class="btn secondary" id="resetForm" type="button">Clear</button><button class="btn secondary" id="exportJson" type="button">Export cars.json</button></div>
-      </form>
-      <h3>Listings</h3><div id="adminList"></div>
-    </div>
-  </section>
-  <div class="hero"><div><h1>Buy or sell your car with confidence.</h1><p>Inspected cars and clear documents at S.S Motor’s. Lahore showroom.</p><a class="btn" href="#cars">Browse cars</a></div></div>
-  <section id="cars"><h2>Available cars</h2><p class="sub">Current showroom listings</p><div class="grid" id="grid"></div></section>
-  <section id="contact"><h2>Contact the showroom</h2><p class="sub">WhatsApp: 0329-9437308 · Opposite Side of UCP Lahore</p><a class="btn" id="wa">WhatsApp us</a></section>
-</main>
-<footer><div class="wrap"><b>S.S Motor’s</b><p>Buy &amp; Sell Used Cars · Opposite Side of UCP Lahore</p></div></footer>
+    <section class="wrap" id="cars"><div class="section-head"><div><span class="eyebrow">Available now</span><h2>Featured cars</h2></div><p><b id="count">0</b> listings</p></div><div class="filters"><button class="active" data-filter="all">All</button><button data-filter="Sedan">Sedans</button><button data-filter="Hatchback">Hatchbacks</button><button data-filter="SUV">SUVs</button></div><div class="grid" id="grid"></div></section>
+    <section class="trust"><div class="wrap trust-grid"><div class="trust-card"><strong>Inspected</strong><span>Every vehicle checked before listing</span></div><div class="trust-card"><strong>Clear documents</strong><span>Ownership and transfer support</span></div><div class="trust-card"><strong>Direct contact</strong><span>Talk to the showroom on WhatsApp</span></div></div></section>
+    <section class="wrap" id="contact"><div class="contact"><div><span class="eyebrow">Visit us</span><h2 style="font-size:48px;margin:12px 0">Ready for a test drive?</h2><p style="color:var(--muted)">Opposite Side of UCP, Lahore<br>Monday–Saturday, 10:00 AM–8:00 PM</p></div><div class="contact-box"><h2>Talk to S.S Motor's</h2><p>Ask for photos, documents, a viewing or a test drive.</p><a class="btn" id="wa">WhatsApp showroom</a></div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><div class="brand"><span class="brand-mark">S.S</span><span>Motor's</span></div><span>© <span id="year"></span> S.S Motor's</span></div></footer>
 <script>
-const STORAGE='ss-motors-cars';
-let cars=[];
-const grid=document.getElementById('grid');
-const money=n=>Number(n).toLocaleString('en-PK');
-function waLink(car){const text=`Hello, I am interested in ${car.n} (${car.y}). Price: PKR ${money(String(car.p).replace(/[^0-9]/g,''))}`;return 'https://wa.me/923299437308?text='+encodeURIComponent(text)}
-function draw(){grid.innerHTML=cars.map(c=>`<article class="car"><div class="pic" style="background:${c.c||'#0f4a3a'}">${c.img?`<img src="${c.img}" alt="${c.n}">`:'🚗'}</div><div class="in"><h3>${c.n}</h3><div class="meta">${c.y} · ${c.k} · ${c.f} · ${c.t}</div><div class="meta">${c.d||''}</div><div class="price">PKR ${money(String(c.p).replace(/[^0-9]/g,''))}</div><a href="${waLink(c)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div></article>`).join('')}
-async function init(){try{const saved=localStorage.getItem(STORAGE);if(saved){cars=JSON.parse(saved)}else{const r=await fetch('cars.json',{cache:'no-store'});cars=await r.json();}}catch(e){cars=[]}draw()}
-init();
-document.getElementById('wa').href='https://wa.me/923299437308?text='+encodeURIComponent('Hello, I would like to get in touch with S.S Motor’s.');
-const openAdmin=()=>{document.body.classList.add('modal-open');location.hash='admin';document.getElementById('admin').scrollIntoView()};
-document.getElementById('openAdmin').onclick=openAdmin;
-document.getElementById('closeAdmin').onclick=()=>{document.body.classList.remove('modal-open');history.replaceState(null,'',location.pathname)};
-if(location.hash==='#admin')openAdmin();
-document.getElementById('unlock').onclick=()=>{if(document.getElementById('pin').value==='1234'){document.getElementById('login').hidden=true;document.getElementById('panel').hidden=false;renderAdmin()}else alert('Wrong PIN')};
-const form=document.getElementById('carForm');
-function resetForm(){form.reset();form.elements.id.value='';form.elements.c.value='#0f4a3a'}
-document.getElementById('resetForm').onclick=resetForm;
-function save(){localStorage.setItem(STORAGE,JSON.stringify(cars));draw();renderAdmin()}
-form.onsubmit=e=>{e.preventDefault();const d=new FormData(form);const item={id:d.get('id')||String(Date.now()),n:d.get('n').trim(),y:+d.get('y'),k:d.get('k').trim(),p:'PKR '+money(d.get('p')),t:d.get('t'),f:d.get('f'),c:d.get('c'),img:d.get('img').trim(),d:d.get('d').trim()};const i=cars.findIndex(c=>c.id===item.id);if(i>=0)cars[i]=item;else cars.unshift(item);save();resetForm()};
-function renderAdmin(){document.getElementById('adminList').innerHTML=cars.map(c=>`<div class="admin-row"><div><strong>${c.n}</strong><span class="meta">${c.y} · ${c.t} · ${c.p}</span></div><div><button class="btn secondary" data-edit="${c.id}">Edit</button><button class="btn danger" data-delete="${c.id}">Delete</button></div></div>`).join('')}
+const STORAGE='ss-motors-cars';let cars=[],filter='all';const grid=document.getElementById('grid');
+const money=n=>Number(String(n).replace(/[^0-9]/g,'')).toLocaleString('en-PK');
+function waLink(c){return 'https://wa.me/923299437308?text='+encodeURIComponent(`Hello, I am interested in ${c.n} (${c.y}). Price: PKR ${money(c.p)}.`)}
+function draw(){const shown=cars.filter(c=>filter==='all'||c.t===filter);document.getElementById('count').textContent=cars.length;grid.innerHTML=shown.map(c=>`<article class="car"><div class="pic">${c.img?`<img src="${c.img}" alt="${c.n}" loading="lazy">`:''}<span class="tag">${c.t}</span></div><div class="in"><h3>${c.n}</h3><div class="meta">${c.y} · ${c.k} · ${c.f}</div><div class="details">${c.d||'Available for viewing and test drive'}</div><div class="bottom"><div class="price"><small>ASKING PRICE</small>PKR ${money(c.p)}</div><a class="whatsapp" href="${waLink(c)}" target="_blank" rel="noopener" aria-label="WhatsApp">↗</a></div></div></article>`).join('')||'<p>No listings in this category.</p>';if(cars[0]){document.querySelector('#heroCard img').src=cars[0].img||'';document.getElementById('heroName').textContent=cars[0].n}}
+async function init(){try{const saved=localStorage.getItem(STORAGE);cars=saved?JSON.parse(saved):await(await fetch('cars.json',{cache:'no-store'})).json()}catch(e){cars=[]}draw()}init();document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('wa').href='https://wa.me/923299437308?text='+encodeURIComponent("Hello, I would like to get in touch with S.S Motor's.");
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;draw()});
+const openAdmin=()=>{document.body.classList.add('modal-open');location.hash='admin';document.getElementById('admin').scrollIntoView()};document.getElementById('openAdmin').onclick=openAdmin;document.getElementById('closeAdmin').onclick=()=>{document.body.classList.remove('modal-open');history.replaceState(null,'',location.pathname)};if(location.hash==='admin')openAdmin();
+document.getElementById('unlock').onclick=()=>{if(document.getElementById('pin').value==='1234'){document.getElementById('panel').hidden=false;renderAdmin()}else alert('Wrong PIN')};
+const form=document.getElementById('carForm');function resetForm(){form.reset();form.elements.id.value='';form.elements.c.value='#12372a'}document.getElementById('resetForm').onclick=resetForm;function save(){localStorage.setItem(STORAGE,JSON.stringify(cars));draw();renderAdmin()}
+form.onsubmit=e=>{e.preventDefault();const d=new FormData(form),item={id:d.get('id')||String(Date.now()),n:d.get('n').trim(),y:+d.get('y'),k:d.get('k').trim(),p:d.get('p').toString().replace(/[^0-9]/g,''),t:d.get('t'),f:d.get('f'),c:d.get('c'),img:d.get('img').trim(),d:d.get('d').trim()};const i=cars.findIndex(c=>c.id===item.id);i>=0?cars[i]=item:cars.unshift(item);save();resetForm()};
+function renderAdmin(){document.getElementById('adminList').innerHTML=cars.map(c=>`<div class="admin-row"><div><b>${c.n}</b><br><small>${c.y} · ${c.t} · PKR ${money(c.p)}</small></div><div><button class="btn secondary" data-edit="${c.id}">Edit</button><button class="btn danger" data-delete="${c.id}">Delete</button></div></div>`).join('')}
 document.getElementById('adminList').onclick=e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit){const c=cars.find(x=>String(x.id)==edit);for(const k of ['id','n','y','k','t','f','c','img','d'])form.elements[k].value=c[k]||'';form.elements.p.value=String(c.p||'').replace(/[^0-9]/g,'');form.scrollIntoView()}if(del&&confirm('Delete this listing?')){cars=cars.filter(x=>String(x.id)!=del);save()}};
-document.getElementById('exportJson').onclick=()=>{const clean=cars.map(({id,n,y,k,t,f,p,c,img,d})=>({id,n,y,k,t,f,p,c,img,d}));const blob=new Blob([JSON.stringify(clean,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cars.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('exportJson').onclick=()=>{const b=new Blob([JSON.stringify(cars,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cars.json';a.click();URL.revokeObjectURL(a.href)};
 </script>
 </body>
 </html>
